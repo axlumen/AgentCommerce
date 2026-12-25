@@ -9,8 +9,6 @@ Cross-Encoder Reranker
 import logging
 import time
 
-from rag.exceptions import RerankerError
-
 logger = logging.getLogger(__name__)
 
 

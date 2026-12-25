@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from dependencies import get_current_user
-from schemas.user import UserCreate, UserLogin, UserResponse, Token
+from schemas.user import Token, UserCreate, UserLogin, UserResponse
 from services.auth_service import authenticate_user, create_access_token, register_user
 
 router = APIRouter(prefix="/auth", tags=["认证"])

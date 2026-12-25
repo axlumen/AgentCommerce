@@ -10,7 +10,6 @@ import math
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from rag.exceptions import BM25IndexError
 from rag.tokenizer import get_tokenizer
 
 logger = logging.getLogger(__name__)
@@ -223,6 +222,6 @@ def get_bm25_index() -> BM25Index:
     """获取 BM25 索引单例"""
     global _bm25_index
     if _bm25_index is None:
-        from config import RAG_BM25_K1, RAG_BM25_B
+        from config import RAG_BM25_B, RAG_BM25_K1
         _bm25_index = BM25Index(k1=RAG_BM25_K1, b=RAG_BM25_B)
     return _bm25_index

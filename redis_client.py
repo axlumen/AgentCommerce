@@ -7,7 +7,7 @@ Redis 不可用时返回 None，调用方需做容错处理。
 
 import logging
 
-from config import REDIS_HOST, REDIS_PORT, REDIS_DB
+from config import REDIS_DB, REDIS_HOST, REDIS_PORT
 
 logger = logging.getLogger(__name__)
 

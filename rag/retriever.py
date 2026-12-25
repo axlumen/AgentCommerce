@@ -14,10 +14,9 @@
 import logging
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from rag.bm25 import get_bm25_index
-from rag.exceptions import RAGError
 from rag.reranker import get_reranker
 from rag.tokenizer import get_tokenizer
 from rag.vector_store import get_vector_store
@@ -374,7 +373,14 @@ def get_retriever() -> HybridRetriever:
     """获取混合检索器单例"""
     global _retriever
     if _retriever is None:
-        from config import RAG_ALPHA, RAG_BETA, RAG_GAMMA, RAG_TOP_K_BM25, RAG_TOP_K_VECTOR, RAG_TOP_K_FINAL
+        from config import (
+            RAG_ALPHA,
+            RAG_BETA,
+            RAG_GAMMA,
+            RAG_TOP_K_BM25,
+            RAG_TOP_K_FINAL,
+            RAG_TOP_K_VECTOR,
+        )
         _retriever = HybridRetriever(
             alpha=RAG_ALPHA,
             beta=RAG_BETA,
@@ -398,9 +404,10 @@ def fallback_search(query: str, db_session=None, top_k: int = 5) -> list[dict]:
     Returns:
         商品字典列表
     """
+    from sqlalchemy import or_
+
     from database import SessionLocal
     from models.product import Product
-    from sqlalchemy import or_
 
     db = db_session or SessionLocal()
     try:

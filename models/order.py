@@ -2,10 +2,8 @@
 订单模型
 """
 
-from datetime import datetime
-from decimal import Decimal
 
-from sqlalchemy import Column, DateTime, DECIMAL, ForeignKey, Integer, JSON, String
+from sqlalchemy import DECIMAL, JSON, Column, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 

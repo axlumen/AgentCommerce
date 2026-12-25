@@ -2,7 +2,18 @@
 商品模型
 """
 
-from sqlalchemy import Boolean, CheckConstraint, Column, DateTime, DECIMAL, ForeignKey, Integer, JSON, String, Text
+from sqlalchemy import (
+    DECIMAL,
+    JSON,
+    Boolean,
+    CheckConstraint,
+    Column,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+)
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 

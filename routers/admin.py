@@ -2,7 +2,7 @@
 后台管理路由
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -12,7 +12,7 @@ from models.order import Order
 from models.product import Product
 from models.user import User
 from schemas.order import OrderResponse
-from services import order_service, product_service
+from services import order_service
 from services.exceptions import BusinessError
 
 router = APIRouter(prefix="/admin", tags=["后台管理"], dependencies=[Depends(get_current_admin)])

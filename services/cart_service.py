@@ -2,14 +2,13 @@
 购物车服务：Redis Hash 实现
 """
 
-import json
 
 from sqlalchemy.orm import Session
 
-from config import CART_KEY_PREFIX, CART_EXPIRE_DAYS
+from config import CART_EXPIRE_DAYS, CART_KEY_PREFIX
 from models.product import Product
 from redis_client import get_redis
-from services.exceptions import NotFoundError, ConflictError
+from services.exceptions import ConflictError, NotFoundError
 
 
 def get_cart_key(user_id: int) -> str:

@@ -10,23 +10,21 @@ Agent API 路由
 - GET  /api/agent/preferences   — 获取用户偏好
 """
 
-import asyncio
 import json
 import logging
 import uuid
-from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+from langgraph.types import Command
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from sse_starlette.sse import EventSourceResponse
-from langgraph.types import Command
 
 from agent.graph import get_agent_graph
 from agent.memory import memory_manager
 from agent.security import detect_injection, sanitize_input
-from agent.tools import set_request_context, reset_request_context, get_tool_call_log, clear_tool_call_log
+from agent.tools import clear_tool_call_log, reset_request_context, set_request_context
 from database import get_db
 from dependencies import get_current_user
 from models.user import User
@@ -417,8 +415,8 @@ async def agent_stats(current_user: User = Depends(get_current_user)):
 
 def _check_rate_limit(user_id: int) -> None:
     """限流检查，超限则抛出 HTTPException"""
-    from monitoring.rate_limiter import rate_limiter
     from config import RATE_LIMIT_PER_MINUTE
+    from monitoring.rate_limiter import rate_limiter
 
     allowed, rate_info = rate_limiter.check(
         f"user:{user_id}",

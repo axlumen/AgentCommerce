@@ -10,11 +10,10 @@ import json
 import logging
 import os
 from dataclasses import dataclass, field
-from pathlib import Path
 
 import numpy as np
 
-from rag.exceptions import EmbeddingError, VectorStoreError
+from rag.exceptions import EmbeddingError
 
 logger = logging.getLogger(__name__)
 
@@ -44,11 +43,11 @@ class VectorStore:
             return self._embedding_fn
 
         from config import (
-            RAG_EMBEDDING_MODEL,
-            RAG_EMBEDDING_DIMENSION,
-            RAG_EMBEDDING_PROVIDER,
             DASHSCOPE_API_KEY,
             DASHSCOPE_BASE_URL,
+            RAG_EMBEDDING_DIMENSION,
+            RAG_EMBEDDING_MODEL,
+            RAG_EMBEDDING_PROVIDER,
         )
 
         # 1. 通义千问 DashScope（支持 qwen3-vl-embedding）

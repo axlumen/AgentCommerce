@@ -8,8 +8,8 @@ from sqlalchemy.orm import Session
 from database import get_db
 from dependencies import get_current_user
 from models.user import User
-from schemas.cart import CartAddRequest, CartUpdateRequest, CartResponse
 from redis_client import get_redis
+from schemas.cart import CartAddRequest, CartResponse, CartUpdateRequest
 from services import cart_service
 from services.exceptions import BusinessError
 

@@ -3,8 +3,6 @@
 """
 
 import logging
-import random
-import time
 import uuid
 from datetime import datetime
 
@@ -12,8 +10,8 @@ from sqlalchemy.orm import Session
 
 from models.order import Order, OrderItem, can_transition
 from models.product import Product
-from services.cart_service import clear_cart, get_selected_items, remove_from_cart
-from services.exceptions import NotFoundError, ConflictError
+from services.cart_service import get_selected_items, remove_from_cart
+from services.exceptions import ConflictError, NotFoundError
 
 logger = logging.getLogger(__name__)
 

@@ -21,13 +21,12 @@ import logging
 import time
 from typing import Literal
 
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
-from langgraph.types import Command, interrupt
+from langgraph.types import interrupt
 
 from agent.llm import get_llm_with_tools
-from agent.memory import memory_manager
 from agent.prompts import SYSTEM_PROMPT, build_confirmation_message, format_preferences
 from agent.security import (
     check_tool_permission,
@@ -55,7 +54,7 @@ async def agent_node(state: AgentState) -> dict:
     使用异步调用以支持流式输出（astream_events）。
     """
     from monitoring.circuit_breaker import CircuitOpenError, ai_circuit_breaker
-    from monitoring.logger import AICallLog, AgentTrace, log_ai_call, log_agent_trace
+    from monitoring.logger import AgentTrace, AICallLog, log_agent_trace, log_ai_call
 
     messages = state["messages"]
     step = sum(1 for m in messages if isinstance(m, AIMessage))

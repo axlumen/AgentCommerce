@@ -8,19 +8,18 @@ API 文档：
     http://localhost:8000/docs
 """
 
-from contextlib import asynccontextmanager
-
 import asyncio
 import logging
 import time
 import uuid
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 import config
 from database import create_tables
-from routers import auth, products, cart, orders, admin, ai, agent
+from routers import admin, agent, ai, auth, cart, orders, products
 
 
 @asynccontextmanager

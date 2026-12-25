@@ -106,7 +106,7 @@ def search_products(
     try:
         # 优先使用三级混合检索
         try:
-            from rag.retriever import get_retriever, fallback_search
+            from rag.retriever import get_retriever
 
             retriever = get_retriever()
             status = retriever.get_status()

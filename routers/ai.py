@@ -10,21 +10,19 @@ AI 智能客服路由
 """
 
 import logging
-import time
 
-from fastapi import APIRouter, HTTPException, Depends, Request
-from fastapi.responses import JSONResponse
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from database import get_db
 from models.product import Product
+
 logger = logging.getLogger(__name__)
 
 from services.ai_service import (
-    is_ai_available,
     answer_product_question,
-    semantic_search,
+    is_ai_available,
     recommend_products,
 )
 
@@ -230,7 +228,7 @@ async def ai_stats():
 def _hybrid_retrieve(query: str, db: Session, top_k: int = 5) -> list[dict]:
     """混合检索商品（带降级）"""
     try:
-        from rag.retriever import get_retriever, fallback_search
+        from rag.retriever import fallback_search, get_retriever
 
         retriever = get_retriever()
         status = retriever.get_status()

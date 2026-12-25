@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from dependencies import get_current_user
 from models.user import User
-from schemas.order import OrderCreate, OrderResponse, OrderStatusUpdate
+from schemas.order import OrderCreate, OrderResponse
 from services import order_service
 from services.exceptions import BusinessError
 

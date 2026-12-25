@@ -8,10 +8,9 @@
 - 统计指标：调用量、成功率、平均耗时、平均 token 消耗
 """
 
-import json
 import logging
 import time
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 from datetime import datetime
 
 from redis_client import get_redis

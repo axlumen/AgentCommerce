@@ -10,8 +10,6 @@ AI 服务模块
 """
 
 import os
-import json
-from typing import Optional
 
 try:
     from openai import OpenAI
