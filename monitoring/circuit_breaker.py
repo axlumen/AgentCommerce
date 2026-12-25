@@ -163,7 +163,7 @@ class CircuitBreaker:
             result = fn(*args, **kwargs)
             self._on_success()
             return result
-        except Exception as e:
+        except Exception:
             self._on_failure()
             raise
 
@@ -189,7 +189,7 @@ class CircuitBreaker:
             result = await fn(*args, **kwargs)
             self._on_success()
             return result
-        except Exception as e:
+        except Exception:
             self._on_failure()
             raise
 
@@ -265,7 +265,6 @@ class CircuitBreaker:
 
 class CircuitOpenError(Exception):
     """熔断器打开异常"""
-    pass
 
 
 # 全局单例
