@@ -26,14 +26,9 @@ PRODUCTS_PATH = ROOT / "data" / "products.json"
 TEST_SET_PATH = ROOT / "data" / "test_set.json"
 REPORTS_DIR = ROOT / "reports"
 
-# 只测量现有实现；hybrid+rerank 因本地未缓存 CrossEncoder 权重而跳过（不下载权重）
-CONFIGS = ("bm25", "hybrid")
-SKIPPED_CONFIGS = {
-    "hybrid+rerank": (
-        "cross-encoder/ms-marco-MiniLM-L6-v2 weights not cached locally; "
-        "downloading model weights is disallowed in this phase"
-    )
-}
+# 只测量现有实现：hybrid+rerank 沿用 HybridRetriever.search 内已有的 _apply_reranker 调用
+CONFIGS = ("bm25", "hybrid", "hybrid+rerank")
+SKIPPED_CONFIGS: dict[str, str] = {}
 
 
 def _mrr(retrieved_ids: list[int], relevant_ids: list[int]) -> float:
@@ -65,8 +60,8 @@ def _build_memory_indexes(products: list[dict], need_vector: bool) -> None:
 def _run_config(config_name: str, test_cases) -> dict:
     retriever = get_retriever()
     retriever._bm25_available = True
-    retriever._vector_available = config_name == "hybrid"
-    retriever._reranker_available = False
+    retriever._vector_available = config_name in ("hybrid", "hybrid+rerank")
+    retriever._reranker_available = config_name == "hybrid+rerank"
     retriever._vector_fail_count = 0
 
     per_query = []
