@@ -14,6 +14,15 @@ from rag.tokenizer import get_tokenizer
 
 logger = logging.getLogger(__name__)
 
+# 品类名称映射：来源 data/products.json 的实际 category_id 取值（与 data/test_set.json 的 category 字段一致）
+CATEGORY_NAMES: dict[int, str] = {
+    1: "手机",
+    2: "电脑",
+    3: "平板",
+    4: "耳机",
+    5: "手表",
+}
+
 
 @dataclass
 class BM25Document:
@@ -208,6 +217,9 @@ class BM25Index:
         brand = product.get("brand", "")
         if brand:
             parts.append(brand)
+        category_name = CATEGORY_NAMES.get(product.get("category_id"))
+        if category_name:
+            parts.append(category_name)
         specs = product.get("specs") or {}
         if specs:
             parts.extend(f"{k}：{v}" for k, v in specs.items())
