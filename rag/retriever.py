@@ -263,9 +263,30 @@ class HybridRetriever:
         try:
             reranker = get_reranker()
 
-            # 构建 reranker 输入
+            # 构建 reranker 输入：真实商品文本（商品名 + 品类 + 描述），口径与 BM25 索引一致
+            import json
+            from pathlib import Path
+
+            from rag.bm25 import CATEGORY_NAMES
+
+            text_map = getattr(self, "_reranker_product_texts", None)
+            if text_map is None:
+                catalog_path = Path(__file__).resolve().parents[1] / "data" / "products.json"
+                with catalog_path.open("r", encoding="utf-8") as f:
+                    products = json.load(f)
+                text_map = {}
+                for product in products:
+                    parts = [product.get("name", "")]
+                    category_name = CATEGORY_NAMES.get(product.get("category_id"))
+                    if category_name:
+                        parts.append(category_name)
+                    if product.get("description"):
+                        parts.append(product["description"])
+                    text_map[product["id"]] = " ".join(parts)
+                self._reranker_product_texts = text_map
+
             documents = [
-                (r.product_id, r.score, f"商品ID:{r.product_id}")
+                (r.product_id, r.score, text_map.get(r.product_id, f"商品ID:{r.product_id}"))
                 for r in merged
             ]
 
