@@ -26,7 +26,7 @@
   {
     "id": 4,
     "question": "有没有适合学生用的笔记本电脑？",
-    "standard_answer": "推荐联想小新 Pro 16 和 RedmiBook 14，轻薄便携，性能足够日常学习使用，价格也比较亲民。",
+    "standard_answer": "推荐联想小新 Pro 16 和 MacBook Air，轻薄便携，性能足够日常学习使用，价格也比较亲民。",
     "relevant_product_ids": [10, 11],
     "intent": "recommendation",
     "category": "电脑"
@@ -34,7 +34,7 @@
   {
     "id": 5,
     "question": "5000块钱以内有什么好电脑？",
-    "standard_answer": "5000以内推荐联想 IdeaPad 15 和荣耀 MagicBook X 16，性价比很高。",
+    "standard_answer": "5000以内推荐联想小新 Pro 16 和荣耀 MagicBook X 16，性价比很高。",
     "relevant_product_ids": [10, 12],
     "intent": "recommendation",
     "category": "电脑"
@@ -58,7 +58,7 @@
   {
     "id": 8,
     "question": "iPhone 15 和 iPhone 15 Pro 有什么区别？",
-    "standard_answer": "iPhone 15 Pro 搭载 A17 Pro 芯片、钛金属边框、支持 USB 3、相机升级为 5 倍光学变焦。iPhone 15 则是 A16 芯片、铝合金边框。",
+    "standard_answer": "iPhone 15 Pro Max 搭载 A17 Pro 芯片、钛金属边框、支持 USB 3、相机升级为 5 倍光学变焦。iPhone 15 则是 A16 芯片、铝合金边框。",
     "relevant_product_ids": [7, 8],
     "intent": "comparison",
     "category": "手机"
@@ -74,7 +74,7 @@
   {
     "id": 10,
     "question": "平板电脑能用来画画吗？",
-    "standard_answer": "可以的！iPad Pro 搭配 Apple Pencil 是绘画爱好者的首选，华为 MatePad Pro 也支持 M-Pencil 手写笔。",
+    "standard_answer": "可以的！iPad 10 搭配 Apple Pencil 是绘画爱好者的首选，华为 MatePad 11.5 也支持 M-Pencil 手写笔。",
     "relevant_product_ids": [15, 16],
     "intent": "feature_query",
     "category": "平板"
@@ -82,7 +82,7 @@
   {
     "id": 11,
     "question": "有什么大屏手机？",
-    "standard_answer": "大屏手机推荐小米 14 Ultra（6.73英寸）、三星 Galaxy S24 Ultra（6.8英寸）和 iPhone 15 Pro Max（6.7英寸）。",
+    "standard_answer": "大屏手机推荐 realme GT Neo5（6.78英寸）、三星 Galaxy S24 Ultra（6.8英寸）和 iPhone 15 Pro Max（6.7英寸）。",
     "relevant_product_ids": [3, 9, 7],
     "intent": "search",
     "category": "手机"
@@ -338,7 +338,7 @@
   {
     "id": 43,
     "question": "平板能替代笔记本吗？",
-    "standard_answer": "iPad Pro 搭配键盘可以替代轻度办公笔记本，但重度开发、视频剪辑还是需要笔记本。",
+    "standard_answer": "iPad 10 搭配键盘可以替代轻度办公笔记本，但重度开发、视频剪辑还是需要笔记本。",
     "relevant_product_ids": [15, 10],
     "intent": "feature_query",
     "category": "平板"
